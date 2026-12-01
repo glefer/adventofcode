@@ -1,0 +1,67 @@
+# Command: GOMAXPROCS=1 go test -run '^$' -bench . -benchmem -count=10 -benchtime=1s -cpu=1 ./2026/day01
+goos: darwin
+goarch: arm64
+pkg: github.com/glefer/adventofcode/2026/day01
+cpu: Apple M4
+BenchmarkReadOccurrences 	     620	   1873388 ns/op	 207.65 MB/s	   78584 B/op	      24 allocs/op
+BenchmarkReadOccurrences 	     723	   1683173 ns/op	 231.11 MB/s	   78584 B/op	      24 allocs/op
+BenchmarkReadOccurrences 	     657	   1730118 ns/op	 224.84 MB/s	   78584 B/op	      24 allocs/op
+BenchmarkReadOccurrences 	     710	   1681998 ns/op	 231.27 MB/s	   78584 B/op	      24 allocs/op
+BenchmarkReadOccurrences 	     709	   1714181 ns/op	 226.93 MB/s	   78584 B/op	      24 allocs/op
+BenchmarkReadOccurrences 	     709	   1768717 ns/op	 219.93 MB/s	   78584 B/op	      24 allocs/op
+BenchmarkReadOccurrences 	     672	   1850893 ns/op	 210.17 MB/s	   78584 B/op	      24 allocs/op
+BenchmarkReadOccurrences 	     706	   1707346 ns/op	 227.84 MB/s	   78584 B/op	      24 allocs/op
+BenchmarkReadOccurrences 	     703	   1720284 ns/op	 226.13 MB/s	   78584 B/op	      24 allocs/op
+BenchmarkReadOccurrences 	     727	   1665696 ns/op	 233.54 MB/s	   78584 B/op	      24 allocs/op
+BenchmarkMostCommon/100  	  408661	      3031 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/100  	  415950	      2976 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/100  	  388396	      3099 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/100  	  431404	      3089 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/100  	  403596	      3098 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/100  	  422526	      2894 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/100  	  417327	      3067 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/100  	  401895	      2848 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/100  	  424143	      3022 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/100  	  436474	      2989 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/10000         	    4336	    279022 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/10000         	    4288	    276590 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/10000         	    4386	    285740 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/10000         	    4242	    277686 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/10000         	    4274	    283560 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/10000         	    4282	    281380 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/10000         	    4224	    283461 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/10000         	    4231	    286348 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/10000         	    4297	    277896 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/10000         	    4322	    280332 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/100000        	     427	   2851565 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/100000        	     428	   2856578 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/100000        	     430	   2857249 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/100000        	     402	   2842434 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/100000        	     426	   2836998 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/100000        	     427	   2820953 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/100000        	     415	   2800024 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/100000        	     430	   3026293 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/100000        	     427	   2818617 ns/op	      24 B/op	       1 allocs/op
+BenchmarkMostCommon/100000        	     424	   2808577 ns/op	      24 B/op	       1 allocs/op
+BenchmarkPart1                    	     640	   1734811 ns/op	 224.23 MB/s	   78608 B/op	      25 allocs/op
+BenchmarkPart1                    	     690	   1747707 ns/op	 222.58 MB/s	   78608 B/op	      25 allocs/op
+BenchmarkPart1                    	     687	   1739512 ns/op	 223.63 MB/s	   78608 B/op	      25 allocs/op
+BenchmarkPart1                    	     698	   1741228 ns/op	 223.41 MB/s	   78608 B/op	      25 allocs/op
+BenchmarkPart1                    	     681	   1752568 ns/op	 221.96 MB/s	   78608 B/op	      25 allocs/op
+BenchmarkPart1                    	     642	   1761198 ns/op	 220.87 MB/s	   78608 B/op	      25 allocs/op
+BenchmarkPart1                    	     691	   1733262 ns/op	 224.43 MB/s	   78608 B/op	      25 allocs/op
+BenchmarkPart1                    	     636	   1745266 ns/op	 222.89 MB/s	   78608 B/op	      25 allocs/op
+BenchmarkPart1                    	     697	   1741176 ns/op	 223.41 MB/s	   78608 B/op	      25 allocs/op
+BenchmarkPart1                    	     696	   1739671 ns/op	 223.61 MB/s	   78608 B/op	      25 allocs/op
+BenchmarkPart2                    	     652	   1785154 ns/op	 217.91 MB/s	   78608 B/op	      25 allocs/op
+BenchmarkPart2                    	     697	   1717954 ns/op	 226.43 MB/s	   78608 B/op	      25 allocs/op
+BenchmarkPart2                    	     582	   1775086 ns/op	 219.14 MB/s	   78608 B/op	      25 allocs/op
+BenchmarkPart2                    	     696	   1765482 ns/op	 220.34 MB/s	   78608 B/op	      25 allocs/op
+BenchmarkPart2                    	     679	   1741011 ns/op	 223.43 MB/s	   78608 B/op	      25 allocs/op
+BenchmarkPart2                    	     672	   1761861 ns/op	 220.79 MB/s	   78608 B/op	      25 allocs/op
+BenchmarkPart2                    	     672	   1741331 ns/op	 223.39 MB/s	   78608 B/op	      25 allocs/op
+BenchmarkPart2                    	     684	   1787712 ns/op	 217.60 MB/s	   78608 B/op	      25 allocs/op
+BenchmarkPart2                    	     690	   1759828 ns/op	 221.04 MB/s	   78608 B/op	      25 allocs/op
+BenchmarkPart2                    	     684	   1715481 ns/op	 226.76 MB/s	   78608 B/op	      25 allocs/op
+PASS
+ok  	github.com/glefer/adventofcode/2026/day01	76.833s

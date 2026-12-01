@@ -1,0 +1,25 @@
+[
+  {
+    "phase": "Input parsing",
+    "duration_ns": 185042,
+    "allocated_bytes": 41608,
+    "heap_alloc_bytes": 96496,
+    "heap_sys_bytes": 4030464,
+    "runtime_sys_bytes": 7883016,
+    "allocations": 18,
+    "gc_cycles": 0,
+    "gc_pause_ns": 0
+  },
+  {
+    "phase": "Part 1",
+    "part": 1,
+    "duration_ns": 111291,
+    "allocated_bytes": 24,
+    "heap_alloc_bytes": 96520,
+    "heap_sys_bytes": 4030464,
+    "runtime_sys_bytes": 7883016,
+    "allocations": 1,
+    "gc_cycles": 0,
+    "gc_pause_ns": 0
+  }
+]

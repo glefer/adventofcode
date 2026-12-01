@@ -1,0 +1,62 @@
+// Advent of Code {{YEAR}} - Day {{DAY}}.
+package main
+
+import (
+	"bytes"
+	"errors"
+	"fmt"
+	"io"
+	"log"
+	"os"
+
+	"github.com/glefer/adventofcode/internal/input"
+	"github.com/glefer/adventofcode/internal/performance"
+)
+
+var errNotImplemented = errors.New("not implemented")
+
+func main() {
+	r, err := input.Open(os.Args[1:], os.Stdin)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer r.Close()
+
+	data, err := io.ReadAll(r)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := solve(data); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func solve(data []byte) error {
+	if err := runPart(1, solvePart1, data); err != nil {
+		return err
+	}
+	return runPart(2, solvePart2, data)
+}
+
+func runPart(number int, solve func(io.Reader) (string, error), data []byte) error {
+	var result string
+	var solveErr error
+	metrics := performance.Measure(fmt.Sprintf("part %d", number), number, func() {
+		result, solveErr = solve(bytes.NewReader(data))
+	})
+	if solveErr != nil {
+		return fmt.Errorf("part %d: %w", number, solveErr)
+	}
+
+	fmt.Printf("Part %d: %s\n", number, result)
+	if performance.Enabled() {
+		title := fmt.Sprintf("ADVENT OF CODE {{YEAR}} — Day {{DAY}} — Part %d", number)
+		if err := metrics.WriteText(os.Stdout, title, ""); err != nil {
+			return fmt.Errorf("write performance report: %w", err)
+		}
+	}
+	return nil
+}
+
+func solvePart1(_ io.Reader) (string, error) { return "", errNotImplemented }
+func solvePart2(_ io.Reader) (string, error) { return "", errNotImplemented }

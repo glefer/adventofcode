@@ -1,0 +1,105 @@
+{
+  "schema_version": 2,
+  "year": 2026,
+  "day": 1,
+  "measured_at": "2026-12-03T07:26:31.915173307Z",
+  "commit": "9d917c1",
+  "environment": {
+    "os": "darwin",
+    "architecture": "arm64",
+    "go_version": "go1.27.4",
+    "cpu": "Apple M4",
+    "gomaxprocs": 1
+  },
+  "runtime": [
+    {
+      "phase": "Input parsing",
+      "duration_ns": 185042,
+      "allocated_bytes": 41608,
+      "heap_alloc_bytes": 96496,
+      "heap_sys_bytes": 4030464,
+      "runtime_sys_bytes": 7883016,
+      "allocations": 18,
+      "gc_cycles": 0,
+      "gc_pause_ns": 0
+    },
+    {
+      "phase": "Part 1",
+      "part": 1,
+      "duration_ns": 111291,
+      "allocated_bytes": 24,
+      "heap_alloc_bytes": 96520,
+      "heap_sys_bytes": 4030464,
+      "runtime_sys_bytes": 7883016,
+      "allocations": 1,
+      "gc_cycles": 0,
+      "gc_pause_ns": 0
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "BenchmarkReadOccurrences",
+      "samples": 10,
+      "iterations": 6936,
+      "ns_per_op": 1739579.4,
+      "bytes_per_op": 78584,
+      "allocs_per_op": 24,
+      "mb_per_second": 223.94099999999997
+    },
+    {
+      "name": "BenchmarkMostCommon/100",
+      "samples": 10,
+      "iterations": 4150372,
+      "ns_per_op": 3011.3,
+      "bytes_per_op": 24,
+      "allocs_per_op": 1
+    },
+    {
+      "name": "BenchmarkMostCommon/10000",
+      "samples": 10,
+      "iterations": 42882,
+      "ns_per_op": 281201.5,
+      "bytes_per_op": 24,
+      "allocs_per_op": 1
+    },
+    {
+      "name": "BenchmarkMostCommon/100000",
+      "samples": 10,
+      "iterations": 4236,
+      "ns_per_op": 2851928.8,
+      "bytes_per_op": 24,
+      "allocs_per_op": 1
+    },
+    {
+      "name": "BenchmarkPart1",
+      "samples": 10,
+      "iterations": 6758,
+      "ns_per_op": 1743639.9,
+      "bytes_per_op": 78608,
+      "allocs_per_op": 25,
+      "mb_per_second": 223.102
+    },
+    {
+      "name": "BenchmarkPart2",
+      "samples": 10,
+      "iterations": 6708,
+      "ns_per_op": 1755090,
+      "bytes_per_op": 78608,
+      "allocs_per_op": 25,
+      "mb_per_second": 221.683
+    }
+  ],
+  "benchmark_command": "GOMAXPROCS=1 go test -run '^$' -bench . -benchmem -count=10 -benchtime=1s -cpu=1 ./2026/day01",
+  "process": {
+    "elapsed_seconds": 0.3,
+    "user_seconds": 0,
+    "system_seconds": 0,
+    "peak_rss_bytes": 5128192,
+    "peak_memory_footprint_bytes": 3211768,
+    "page_faults": 1,
+    "context_switches": 176,
+    "instructions": 42563475,
+    "cpu_cycles": 25547806,
+    "raw": "        0.30 real         0.00 user         0.00 sys\n             5128192  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                 638  page reclaims\n                   1  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   2  signals received\n                   0  voluntary context switches\n                 176  involuntary context switches\n            42563475  instructions retired\n            25547806  cycles elapsed\n             3211768  peak memory footprint\n"
+  }
+}

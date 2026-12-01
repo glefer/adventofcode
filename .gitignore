@@ -1,0 +1,12 @@
+**/input.txt
+**/puzzle.md
+**/aoc
+**/*.prof
+**/*.test
+**/coverage.out
+**/coverage.html
+**/reports/*.tmp
+
+# This repository contains executable maintenance scripts.
+!scripts/
+!scripts/**
