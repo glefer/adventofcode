@@ -1,6 +1,6 @@
 # Advent of Code 2026 — Day 01 performance
 
-Measured: 2026-12-03T07:26:31Z
+Measured: 2026-12-03T13:03:57Z
 
 Environment: darwin/arm64, go1.27.4, Apple M4, GOMAXPROCS=1
 Benchmark command: `GOMAXPROCS=1 go test -run '^$' -bench . -benchmem -count=10 -benchtime=1s -cpu=1 ./2026/day01`
@@ -9,8 +9,9 @@ Benchmark command: `GOMAXPROCS=1 go test -run '^$' -bench . -benchmem -count=10 
 
 | Phase | Time | Allocated | Allocs | Heap allocated | Heap reserved | Runtime memory | GC cycles | GC pause |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Input parsing | 185.042µs | 41608 B | 18 | 96496 B | 4030464 B | 7883016 B | 0 | 0 ns |
-| Part 1 | 111.291µs | 24 B | 1 | 96520 B | 4030464 B | 7883016 B | 0 | 0 ns |
+| Input parsing | 139.083µs | 41608 B | 18 | 97776 B | 8224768 B | 12077320 B | 0 | 0 ns |
+| Part 1 | 33.916µs | 24 B | 1 | 98944 B | 8224768 B | 12077320 B | 0 | 0 ns |
+| Part 2 | 28.708µs | 24 B | 1 | 99440 B | 8224768 B | 12077320 B | 0 | 0 ns |
 
 ## Benchmarks
 
@@ -25,14 +26,14 @@ Benchmark command: `GOMAXPROCS=1 go test -run '^$' -bench . -benchmem -count=10 
 
 ## Process measurements
 
-- Elapsed: 0.300000 s
+- Elapsed: 0.230000 s
 - User CPU: 0.000000 s
 - System CPU: 0.000000 s
-- Peak RSS: 5128192 bytes
-- Peak memory footprint: 3211768 bytes
-- Page faults: 1
-- Context switches: 176
-- Instructions: 42563475
-- CPU cycles: 25547806
+- Peak RSS: 5177344 bytes
+- Peak memory footprint: 3277304 bytes
+- Page faults: 4
+- Context switches: 123
+- Instructions: 44733012
+- CPU cycles: 25466833
 
 Raw benchmark output: [`benchmark.txt`](benchmark.txt).

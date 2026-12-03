@@ -114,6 +114,7 @@ func TestParseOptions(t *testing.T) {
 	}{
 		{"default", []string{"input.txt"}, "most", "input.txt", false},
 		{"least common", []string{"-mode", "least", "input.txt"}, "least", "input.txt", false},
+		{"both modes", []string{"-mode", "both", "input.txt"}, "both", "input.txt", false},
 		{"invalid mode", []string{"-mode", "middle"}, "", "", true},
 	} {
 		t.Run(tt.name, func(t *testing.T) {

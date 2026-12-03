@@ -1,5 +1,5 @@
 // Advent of Code 2026 - Day 1 - https://adventofcode.com/2026/day/1
-// Usage: go run ./2026/day01 [-mode most|least] [input.txt]
+// Usage: go run ./2026/day01 [-mode most|least|both] [input.txt]
 package main
 
 import (
@@ -44,37 +44,41 @@ func run(args []string) error {
 	if err != nil {
 		return err
 	}
-	part := 1
-	selectIDs := mostCommon
-	if mode == "least" {
-		part = 2
-		selectIDs = leastCommon
+	modes := []string{mode}
+	if mode == "both" {
+		modes = []string{"most", "least"}
 	}
-
-	var answer int
-	solve := func() { answer = product(selectIDs(counts, 3)) }
-	var solveMetrics performance.Metrics
+	metrics := make([]performance.Metrics, 0, len(modes)+1)
 	if enabled {
-		solveMetrics = performance.Measure(fmt.Sprintf("Part %d", part), part, solve)
-	} else {
-		solve()
-	}
-	if !enabled {
-		fmt.Printf("Part %d: %d\n", part, answer)
-		return nil
-	}
-	metrics := []performance.Metrics{parseMetrics, solveMetrics}
-	for _, m := range metrics {
-		title := fmt.Sprintf("ADVENT OF CODE 2026 — Day 01 — %s", m.Phase)
-		result := ""
-		if m.Part > 0 {
-			result = fmt.Sprintf("Part %d result: %d", m.Part, answer)
-		}
-		if err := m.WriteText(os.Stdout, title, result); err != nil {
+		metrics = append(metrics, parseMetrics)
+		if err := parseMetrics.WriteText(os.Stdout, "ADVENT OF CODE 2026 — Day 01 — Input parsing", ""); err != nil {
 			return err
 		}
 	}
-	if path := os.Getenv("AOC_PERF_JSON"); path != "" {
+	for _, selectedMode := range modes {
+		part, selectIDs := 1, mostCommon
+		if selectedMode == "least" {
+			part, selectIDs = 2, leastCommon
+		}
+		var answer int
+		solve := func() { answer = product(selectIDs(counts, 3)) }
+		var solveMetrics performance.Metrics
+		if enabled {
+			solveMetrics = performance.Measure(fmt.Sprintf("Part %d", part), part, solve)
+			metrics = append(metrics, solveMetrics)
+		} else {
+			solve()
+		}
+		if !enabled {
+			fmt.Printf("Part %d: %d\n", part, answer)
+			continue
+		}
+		title := fmt.Sprintf("ADVENT OF CODE 2026 — Day 01 — Part %d", part)
+		if err := solveMetrics.WriteText(os.Stdout, title, fmt.Sprintf("Part %d result: %d", part, answer)); err != nil {
+			return err
+		}
+	}
+	if path := os.Getenv("AOC_PERF_JSON"); path != "" && enabled {
 		f, err := os.Create(path)
 		if err != nil {
 			return fmt.Errorf("create performance data: %w", err)
@@ -97,8 +101,8 @@ func parseOptions(args []string) (string, []string, error) {
 	if err := flags.Parse(args); err != nil {
 		return "", nil, err
 	}
-	if *mode != "most" && *mode != "least" {
-		return "", nil, fmt.Errorf("invalid mode %q: want most or least", *mode)
+	if *mode != "most" && *mode != "least" && *mode != "both" {
+		return "", nil, fmt.Errorf("invalid mode %q: want most, least, or both", *mode)
 	}
 	return *mode, flags.Args(), nil
 }

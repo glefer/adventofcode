@@ -22,9 +22,15 @@ Pour calculer la partie 2 du Day 01 avec l’input local :
 go run ./2026/day01 -mode least 2026/day01/input.txt
 ```
 
+Le Day 02 exécute la partie 1 par défaut. Pour choisir la partie 2 :
+
+```sh
+go run ./2026/day02 -part 2 2026/day02/input.txt
+```
+
 ## Mesures
 
-Les benchmarks reposent sur `testing.B`. `just bench` lance dix échantillons ; `just bench-quick` est destiné aux essais rapides. Les sorties brutes sont conservées pour `benchstat`. `just perf` mesure le binaire complet, tandis que `just profile` produit des profils CPU et mémoire consultables avec `go tool pprof`. Le format de `performance.json` est versionné dans le champ `schema_version`.
+Les benchmarks reposent sur `testing.B`. `just bench` lance dix échantillons ; `just bench-quick` est destiné aux essais rapides. Les sorties brutes sont conservées pour `benchstat`. `just perf` mesure le binaire complet et les deux parties ; `just profile` produit des profils CPU et mémoire consultables avec `go tool pprof`. Le format de `performance.json` est versionné dans le champ `schema_version`.
 
 Les résultats varient selon le matériel et la version de Go. `runtime.MemStats.Sys` mesure la mémoire gérée par le runtime, pas la RAM physique. La CI vérifie les tests et le formatage ; ses temps d’exécution ne servent pas de référence.
 

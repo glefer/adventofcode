@@ -350,7 +350,7 @@ func writeYear(y int) error {
 		return e
 	}
 	var rows strings.Builder
-	rows.WriteString("| Day | Part 1 | Part 2 | Report |\n|---|---|---|---|\n")
+	rows.WriteString("| Day | Part 1 | Part 2 | Time (P1 / P2) | Allocated (P1 / P2) | Allocs (P1 / P2) | Report |\n|---|---|---|---:|---:|---:|---|\n")
 	for _, x := range es {
 		if x.IsDir() && strings.HasPrefix(x.Name(), "day") {
 			d, e := strconv.Atoi(strings.TrimPrefix(x.Name(), "day"))
@@ -360,6 +360,10 @@ func writeYear(y int) error {
 					if e = writeDay(y, d); e != nil {
 						return e
 					}
+				}
+				metrics, e := readRuntimeMetrics(filepath.Join(reportDir, "performance.json"))
+				if e != nil {
+					return e
 				}
 				link := "—"
 				if fileExists(filepath.Join(reportDir, "performance.md")) {
@@ -372,7 +376,13 @@ func writeYear(y int) error {
 				if part2 == "" {
 					part2 = "—"
 				}
-				fmt.Fprintf(&rows, "| %02d | %s | %s | %s |\n", d, part1, part2, link)
+				fmt.Fprintf(&rows, "| %02d | %s | %s | %s | %s | %s | %s |\n",
+					d, part1, part2,
+					runtimeMetricPair(metrics, func(m performance.Metrics) string { return time.Duration(m.DurationNS).String() }),
+					runtimeMetricPair(metrics, func(m performance.Metrics) string { return formatBytes(m.AllocatedBytes) }),
+					runtimeMetricPair(metrics, func(m performance.Metrics) string { return strconv.FormatUint(m.Allocations, 10) }),
+					link,
+				)
 			}
 		}
 	}
@@ -381,6 +391,51 @@ func writeYear(y int) error {
 		return e
 	}
 	return atomic(p, []byte(updated))
+}
+
+func readRuntimeMetrics(path string) (map[int]performance.Metrics, error) {
+	data, err := os.ReadFile(path)
+	if os.IsNotExist(err) {
+		return map[int]performance.Metrics{}, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	var measured report.Report
+	if err := json.Unmarshal(data, &measured); err != nil {
+		return nil, fmt.Errorf("parse runtime report %s: %w", path, err)
+	}
+	byPart := make(map[int]performance.Metrics, len(measured.Runtime))
+	for _, metric := range measured.Runtime {
+		if metric.Part > 0 {
+			byPart[metric.Part] = metric
+		}
+	}
+	return byPart, nil
+}
+
+func runtimeMetricPair(metrics map[int]performance.Metrics, format func(performance.Metrics) string) string {
+	values := [2]string{"—", "—"}
+	for part := 1; part <= 2; part++ {
+		if metric, ok := metrics[part]; ok {
+			values[part-1] = format(metric)
+		}
+	}
+	return values[0] + " / " + values[1]
+}
+
+func formatBytes(n uint64) string {
+	units := []string{"B", "KiB", "MiB", "GiB"}
+	value := float64(n)
+	unit := 0
+	for value >= 1024 && unit < len(units)-1 {
+		value /= 1024
+		unit++
+	}
+	if unit == 0 {
+		return fmt.Sprintf("%d %s", n, units[unit])
+	}
+	return fmt.Sprintf("%.1f %s", value, units[unit])
 }
 
 func readStars(markdown string) map[int][2]string {

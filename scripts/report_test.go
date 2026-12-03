@@ -4,6 +4,9 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"time"
+
+	"github.com/glefer/adventofcode/internal/performance"
 )
 
 func TestParseBenchAggregatesSamples(t *testing.T) {
@@ -14,9 +17,27 @@ func TestParseBenchAggregatesSamples(t *testing.T) {
 }
 
 func TestReadStars(t *testing.T) {
-	got := readStars("| Day | Part 1 | Part 2 | Report |\n|---|---|---|---|\n| 01 | ⭐ | — | [Report](day01/reports/performance.md) |\n")
+	got := readStars("| Day | Part 1 | Part 2 | Time | Allocated | Allocs | Report |\n|---|---|---|---|---|---|---|\n| 01 | ⭐ | — | 12µs / 10µs | 1 KiB / 0 B | 2 / 0 | [Report](day01/reports/performance.md) |\n")
 	if got[1] != [2]string{"⭐", "—"} {
 		t.Fatalf("got %v", got)
+	}
+}
+
+func TestReadRuntimeMetricsForAnnualTable(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "performance.json")
+	data := `{"runtime":[{"part":1,"duration_ns":12,"allocated_bytes":1024,"allocations":2},{"part":2,"duration_ns":34,"allocated_bytes":2048,"allocations":3}]}`
+	if err := os.WriteFile(path, []byte(data), 0600); err != nil {
+		t.Fatal(err)
+	}
+	got, err := readRuntimeMetrics(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if pair := runtimeMetricPair(got, func(m performance.Metrics) string { return time.Duration(m.DurationNS).String() }); pair != "12ns / 34ns" {
+		t.Fatalf("time pair = %q", pair)
+	}
+	if pair := runtimeMetricPair(got, func(m performance.Metrics) string { return formatBytes(m.AllocatedBytes) }); pair != "1.0 KiB / 2.0 KiB" {
+		t.Fatalf("allocated pair = %q", pair)
 	}
 }
 

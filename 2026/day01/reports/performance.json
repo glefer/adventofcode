@@ -2,8 +2,8 @@
   "schema_version": 2,
   "year": 2026,
   "day": 1,
-  "measured_at": "2026-12-03T07:26:31.915173307Z",
-  "commit": "9d917c1",
+  "measured_at": "2026-12-03T13:03:57.696589444Z",
+  "commit": "b7f312f",
   "environment": {
     "os": "darwin",
     "architecture": "arm64",
@@ -14,11 +14,11 @@
   "runtime": [
     {
       "phase": "Input parsing",
-      "duration_ns": 185042,
+      "duration_ns": 139083,
       "allocated_bytes": 41608,
-      "heap_alloc_bytes": 96496,
-      "heap_sys_bytes": 4030464,
-      "runtime_sys_bytes": 7883016,
+      "heap_alloc_bytes": 97776,
+      "heap_sys_bytes": 8224768,
+      "runtime_sys_bytes": 12077320,
       "allocations": 18,
       "gc_cycles": 0,
       "gc_pause_ns": 0
@@ -26,11 +26,23 @@
     {
       "phase": "Part 1",
       "part": 1,
-      "duration_ns": 111291,
+      "duration_ns": 33916,
       "allocated_bytes": 24,
-      "heap_alloc_bytes": 96520,
-      "heap_sys_bytes": 4030464,
-      "runtime_sys_bytes": 7883016,
+      "heap_alloc_bytes": 98944,
+      "heap_sys_bytes": 8224768,
+      "runtime_sys_bytes": 12077320,
+      "allocations": 1,
+      "gc_cycles": 0,
+      "gc_pause_ns": 0
+    },
+    {
+      "phase": "Part 2",
+      "part": 2,
+      "duration_ns": 28708,
+      "allocated_bytes": 24,
+      "heap_alloc_bytes": 99440,
+      "heap_sys_bytes": 8224768,
+      "runtime_sys_bytes": 12077320,
       "allocations": 1,
       "gc_cycles": 0,
       "gc_pause_ns": 0
@@ -91,15 +103,15 @@
   ],
   "benchmark_command": "GOMAXPROCS=1 go test -run '^$' -bench . -benchmem -count=10 -benchtime=1s -cpu=1 ./2026/day01",
   "process": {
-    "elapsed_seconds": 0.3,
+    "elapsed_seconds": 0.23,
     "user_seconds": 0,
     "system_seconds": 0,
-    "peak_rss_bytes": 5128192,
-    "peak_memory_footprint_bytes": 3211768,
-    "page_faults": 1,
-    "context_switches": 176,
-    "instructions": 42563475,
-    "cpu_cycles": 25547806,
-    "raw": "        0.30 real         0.00 user         0.00 sys\n             5128192  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                 638  page reclaims\n                   1  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   2  signals received\n                   0  voluntary context switches\n                 176  involuntary context switches\n            42563475  instructions retired\n            25547806  cycles elapsed\n             3211768  peak memory footprint\n"
+    "peak_rss_bytes": 5177344,
+    "peak_memory_footprint_bytes": 3277304,
+    "page_faults": 4,
+    "context_switches": 123,
+    "instructions": 44733012,
+    "cpu_cycles": 25466833,
+    "raw": "        0.23 real         0.00 user         0.00 sys\n             5177344  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                 639  page reclaims\n                   4  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   7  signals received\n                   0  voluntary context switches\n                 123  involuntary context switches\n            44733012  instructions retired\n            25466833  cycles elapsed\n             3277304  peak memory footprint\n"
   }
 }

@@ -1,0 +1,27 @@
+# Command: GOMAXPROCS=1 go test -run '^$' -bench . -benchmem -count=10 -benchtime=1s -cpu=1 ./2026/day02
+goos: darwin
+goarch: arm64
+pkg: github.com/glefer/adventofcode/2026/day02
+cpu: Apple M4
+BenchmarkPart1 	     772	   1527993 ns/op	 392.67 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPart1 	     790	   1538530 ns/op	 389.98 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPart1 	     788	   1519666 ns/op	 394.82 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPart1 	     788	   1521642 ns/op	 394.31 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPart1 	     788	   1544822 ns/op	 388.39 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPart1 	     790	   1524574 ns/op	 393.55 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPart1 	     781	   1530806 ns/op	 391.95 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPart1 	     780	   1525779 ns/op	 393.24 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPart1 	     784	   1528958 ns/op	 392.42 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPart1 	     787	   1559176 ns/op	 384.82 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPart2 	     264	   4492318 ns/op	 133.56 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPart2 	     268	   4480033 ns/op	 133.93 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPart2 	     262	   4566111 ns/op	 131.40 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPart2 	     271	   4445716 ns/op	 134.96 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPart2 	     265	   4596179 ns/op	 130.54 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPart2 	     267	   4500325 ns/op	 133.32 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPart2 	     264	   4557715 ns/op	 131.64 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPart2 	     264	   4530912 ns/op	 132.42 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPart2 	     253	   4775219 ns/op	 125.65 MB/s	       0 B/op	       0 allocs/op
+BenchmarkPart2 	     247	   4662145 ns/op	 128.70 MB/s	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/glefer/adventofcode/2026/day02	24.074s
