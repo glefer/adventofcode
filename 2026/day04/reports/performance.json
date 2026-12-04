@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "year": 2026,
+  "day": 4,
+  "measured_at": "2026-12-04T15:00:55.914172302Z",
+  "commit": "a4f8969",
+  "environment": {
+    "os": "darwin",
+    "architecture": "arm64",
+    "go_version": "go1.27.4",
+    "cpu": "Apple M4",
+    "gomaxprocs": 1
+  },
+  "runtime": [
+    {
+      "phase": "Part 1",
+      "part": 1,
+      "duration_ns": 386250,
+      "allocated_bytes": 65536,
+      "heap_alloc_bytes": 203056,
+      "heap_sys_bytes": 4030464,
+      "runtime_sys_bytes": 7883016,
+      "allocations": 1,
+      "gc_cycles": 0,
+      "gc_pause_ns": 0
+    },
+    {
+      "phase": "Part 2",
+      "part": 2,
+      "duration_ns": 1954666,
+      "allocated_bytes": 68128,
+      "heap_alloc_bytes": 296408,
+      "heap_sys_bytes": 4030464,
+      "runtime_sys_bytes": 7883016,
+      "allocations": 7,
+      "gc_cycles": 0,
+      "gc_pause_ns": 0
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "BenchmarkPart1",
+      "samples": 1,
+      "iterations": 291,
+      "ns_per_op": 400512,
+      "bytes_per_op": 98304,
+      "allocs_per_op": 1,
+      "mb_per_second": 114.85
+    },
+    {
+      "name": "BenchmarkPart2",
+      "samples": 1,
+      "iterations": 346,
+      "ns_per_op": 392429,
+      "bytes_per_op": 227872,
+      "allocs_per_op": 7,
+      "mb_per_second": 214.05
+    }
+  ],
+  "benchmark_command": "GOMAXPROCS=1 go test -run '^$' -bench . -benchmem -count=1 -benchtime=100ms -cpu=1 ./2026/day04",
+  "process": {
+    "elapsed_seconds": 3.1,
+    "user_seconds": 0,
+    "system_seconds": 0,
+    "peak_rss_bytes": 5373952,
+    "peak_memory_footprint_bytes": 3457528,
+    "page_faults": 6,
+    "context_switches": 212,
+    "instructions": 68949205,
+    "cpu_cycles": 43878712,
+    "raw": "        3.10 real         0.00 user         0.00 sys\n             5373952  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                 650  page reclaims\n                   6  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   2  signals received\n                   2  voluntary context switches\n                 210  involuntary context switches\n            68949205  instructions retired\n            43878712  cycles elapsed\n             3457528  peak memory footprint\n"
+  }
+}
