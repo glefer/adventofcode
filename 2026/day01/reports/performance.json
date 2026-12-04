@@ -3,12 +3,11 @@
   "year": 2026,
   "day": 1,
   "measured_at": "2026-12-03T13:03:57.696589444Z",
-  "commit": "b7f312f",
+  "commit": "3793d41",
   "environment": {
     "os": "darwin",
     "architecture": "arm64",
     "go_version": "go1.27.4",
-    "cpu": "Apple M4",
     "gomaxprocs": 1
   },
   "runtime": [

@@ -1,0 +1,26 @@
+[
+  {
+    "phase": "Part 1",
+    "part": 1,
+    "duration_ns": 244333,
+    "allocated_bytes": 2304,
+    "heap_alloc_bytes": 121136,
+    "heap_sys_bytes": 8224768,
+    "runtime_sys_bytes": 12077320,
+    "allocations": 1,
+    "gc_cycles": 0,
+    "gc_pause_ns": 0
+  },
+  {
+    "phase": "Part 2",
+    "part": 2,
+    "duration_ns": 9111666,
+    "allocated_bytes": 81344,
+    "heap_alloc_bytes": 223608,
+    "heap_sys_bytes": 8224768,
+    "runtime_sys_bytes": 12077320,
+    "allocations": 12,
+    "gc_cycles": 0,
+    "gc_pause_ns": 0
+  }
+]

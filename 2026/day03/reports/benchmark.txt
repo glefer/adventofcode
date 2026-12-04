@@ -1,0 +1,9 @@
+# Command: GOMAXPROCS=1 go test -run '^$' -bench . -benchmem -count=1 -benchtime=100ms -cpu=1 ./2026/day03
+goos: darwin
+goarch: arm64
+pkg: github.com/glefer/adventofcode/2026/day03
+cpu: Apple M4
+BenchmarkPart1 	     816	    123335 ns/op	 160.04 MB/s	    2304 B/op	       1 allocs/op
+BenchmarkPart2 	     217	    551698 ns/op	   9.01 MB/s	   31040 B/op	      10 allocs/op
+PASS
+ok  	github.com/glefer/adventofcode/2026/day03	0.564s

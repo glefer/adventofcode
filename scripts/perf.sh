@@ -20,6 +20,7 @@ json="$reports/run-performance.json.tmp"
 case "$year/day$day" in
 	2026/day01) set -- -mode both "$dir/input.txt" ;;
 	2026/day02) set -- -part both "$dir/input.txt" ;;
+	2026/day03) set -- -part both "$dir/input.txt" ;;
 	*) set -- "$dir/input.txt" ;;
 esac
 
